@@ -223,9 +223,13 @@ updateLanguage('en');
 
 // Contact Form Handlers
 let enviado = false;
+const hiddenIframe = document.getElementById('hidden_iframe');
 
 function confirmarEnvio() {
     enviado = true;
+    // Attach onload listener AFTER form submission so the initial page-load
+    // event of the iframe is ignored and only the Google Forms response triggers it.
+    hiddenIframe.onload = respuestaCargada;
 }
 
 function respuestaCargada() {
@@ -235,5 +239,7 @@ function respuestaCargada() {
         alert(msg);
         document.getElementById("contactForm").reset();
         enviado = false;
+        // Remove listener so subsequent page navigations don't re-trigger
+        hiddenIframe.onload = null;
     }
 }
