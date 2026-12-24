@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://frank-rodriguez-lee.github.io/resume/sitemap.xml
