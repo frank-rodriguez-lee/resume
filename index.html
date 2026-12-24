@@ -23,7 +23,7 @@
     <meta property="og:image" content="https://frank-rodriguez-lee.github.io/resume/photo-frank-rodriguez.png">
     <meta name="twitter:card" content="summary">
 
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=6.0">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +32,9 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@500;600;700&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="./css/styles.css">
+    <!-- Bump the ?v= query on deploy so browsers never mix an old cached script
+         with new markup (that mismatch breaks the form and other interactions). -->
+    <link rel="stylesheet" href="./css/styles.css?v=6.0">
 
     <!-- Progressive enhancement flag: reveal animations only run when JS is available. -->
     <script>
@@ -757,6 +759,10 @@
                                 <span data-i18n="form.submit">Send Message</span>
                                 <svg class="icon btn__icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
                             </button>
+                            <p class="form-status" id="form-status" role="status" aria-live="polite" hidden>
+                                <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                                <span id="form-status-text"></span>
+                            </p>
                             <p class="form-note">
                                 <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
                                 <span data-i18n="form.note">Sent securely through Google Forms.</span>
@@ -765,7 +771,8 @@
                     </div>
                 </div>
             </div>
-            <iframe name="hidden_iframe" id="hidden_iframe" title="Form submission target" hidden></iframe>
+            <iframe name="hidden_iframe" id="hidden_iframe" title="Form submission target" src="about:blank"
+                hidden></iframe>
         </section>
     </main>
 
@@ -797,13 +804,8 @@
         <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
     </button>
 
-    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
-        <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
-        <span id="toast-text"></span>
-    </div>
-
-    <script src="./js/script.js" defer></script>
-    <script type="module" src="./js/scene.js"></script>
+    <script src="./js/script.js?v=6.0" defer></script>
+    <script type="module" src="./js/scene.js?v=6.0"></script>
 </body>
 
 </html>

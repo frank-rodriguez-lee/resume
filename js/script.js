@@ -189,18 +189,16 @@
                 message: 'Message',
                 message_ph: 'Write your message here...',
                 submit: 'Send Message',
-                note: 'Sent securely through Google Forms.'
+                note: 'Sent securely through Google Forms.',
+                success: 'Thank you! Your message has been sent successfully.',
+                error: "We couldn't confirm the delivery. If you don't hear back, please email frank.rodriguez.lee@gmail.com."
             },
             footer: {
                 tagline: 'Senior Delivery Manager & Technical Programme Manager',
                 rights: 'All rights reserved.',
                 back_to_top: 'Back to top'
             },
-            links: { pdf: './Frank_Rodriguez_Resume_EN.pdf' },
-            toast: {
-                success: 'Thank you! Your message has been sent successfully.',
-                error: 'The message could not be sent. Please email me directly at frank.rodriguez.lee@gmail.com.'
-            }
+            links: { pdf: './Frank_Rodriguez_Resume_EN.pdf' }
         },
 
         es: {
@@ -375,18 +373,16 @@
                 message: 'Mensaje',
                 message_ph: 'Escribe tu consulta aquí...',
                 submit: 'Enviar Mensaje',
-                note: 'Enviado de forma segura mediante Google Forms.'
+                note: 'Enviado de forma segura mediante Google Forms.',
+                success: '¡Gracias! Tu mensaje ha sido enviado correctamente.',
+                error: 'No pudimos confirmar el envío. Si no recibes respuesta, escríbeme a frank.rodriguez.lee@gmail.com.'
             },
             footer: {
                 tagline: 'Senior Delivery Manager y Technical Programme Manager',
                 rights: 'Todos los derechos reservados.',
                 back_to_top: 'Volver arriba'
             },
-            links: { pdf: './Frank_Rodriguez_Resume_ES.pdf' },
-            toast: {
-                success: '¡Gracias! Tu mensaje ha sido enviado correctamente.',
-                error: 'No se pudo enviar el mensaje. Escríbeme directamente a frank.rodriguez.lee@gmail.com.'
-            }
+            links: { pdf: './Frank_Rodriguez_Resume_ES.pdf' }
         }
     };
 
@@ -455,6 +451,10 @@
         if (menuButton) {
             const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
             menuButton.setAttribute('aria-label', isOpen ? getByPath(dict, 'nav.close') : getByPath(dict, 'nav.menu'));
+        }
+
+        if (statusType) {
+            setFormStatus(statusType, t(statusType === 'error' ? 'form.error' : 'form.success'));
         }
 
         try {
@@ -759,22 +759,11 @@
     const form = $('#contactForm');
     const hiddenIframe = $('#hidden_iframe');
     const submitButton = $('#form-submit');
-    const toast = $('#toast');
-    const toastText = $('#toast-text');
+    const formStatus = $('#form-status');
+    const formStatusText = $('#form-status-text');
     let submitting = false;
+    let statusType = null;
     let safetyTimer = null;
-    let toastTimer = null;
-
-    function showToast(message, type) {
-        if (!toast || !toastText) return;
-        toastText.textContent = message;
-        toast.classList.toggle('toast--error', type === 'error');
-        const toastIcon = toast.querySelector('use');
-        if (toastIcon) toastIcon.setAttribute('href', type === 'error' ? '#i-close' : '#i-check');
-        toast.classList.add('is-visible');
-        window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 6500);
-    }
 
     function setFormLoading(loading) {
         if (!submitButton) return;
@@ -786,8 +775,39 @@
         }
     }
 
+    function setFormStatus(type, message, reveal = false) {
+        if (!formStatus || !formStatusText) return;
+        statusType = type;
+        formStatus.hidden = false;
+        formStatus.classList.toggle('is-error', type === 'error');
+        const icon = formStatus.querySelector('use');
+        if (icon) icon.setAttribute('href', type === 'error' ? '#i-close' : '#i-check');
+        formStatusText.textContent = message;
+
+        if (reveal) {
+            formStatus.scrollIntoView({
+                block: 'center',
+                inline: 'nearest',
+                behavior: reduceMotion ? 'auto' : 'smooth'
+            });
+        }
+    }
+
+    function clearFormStatus() {
+        if (!formStatus) return;
+        statusType = null;
+        formStatus.hidden = true;
+        formStatus.classList.remove('is-error');
+    }
+
     if (form) {
-        form.addEventListener('submit', () => {
+        form.addEventListener('submit', (event) => {
+            if (submitting) {
+                event.preventDefault();
+                return;
+            }
+
+            clearFormStatus();
             submitting = true;
             setFormLoading(true);
 
@@ -796,8 +816,12 @@
                 if (!submitting) return;
                 submitting = false;
                 setFormLoading(false);
-                showToast(t('toast.error'), 'error');
-            }, 12000);
+                setFormStatus('error', t('form.error'), true);
+            }, 20000);
+        });
+
+        form.addEventListener('input', () => {
+            if (statusType) clearFormStatus();
         });
     }
 
@@ -808,7 +832,7 @@
             window.clearTimeout(safetyTimer);
             setFormLoading(false);
             if (form) form.reset();
-            showToast(t('toast.success'), 'success');
+            setFormStatus('success', t('form.success'), true);
         });
     }
 

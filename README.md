@@ -49,11 +49,13 @@ git push origin main
 
 The empty `.nojekyll` file disables Jekyll processing, so all paths are served as-is. All asset references are relative (`./css/...`, `./js/...`), which keeps the site working under the `/resume/` sub-path.
 
+CSS and JS are referenced with a `?v=` query (currently `6.0`). GitHub Pages caches assets for 10 minutes; bump the query string whenever you deploy markup or script changes so returning visitors never load an old `script.js` against new HTML.
+
 ## Editing content
 
 - **Copy and translations:** `translations` in `js/script.js` (`en` and `es` objects). Elements are bound with `data-i18n`, `data-i18n-list`, `data-i18n-placeholder`, `data-i18n-aria` and `data-i18n-alt`.
 - **Résumé PDFs:** replace the two PDF files and, if needed, the `links.pdf` values in both language objects.
-- **Contact form:** posts to the existing Google Forms endpoint through a hidden iframe; submissions show a toast confirmation.
+- **Contact form:** posts to the existing Google Forms endpoint through a hidden iframe. On success it shows a persistent inline confirmation with a live-region announcement; failures (after 20s without confirmation) show an inline warning with a direct email fallback.
 
 ## Notes
 
