@@ -7,7 +7,7 @@
 
     <title>Frank Rodriguez Lee — Senior Delivery Manager | Portfolio</title>
     <meta name="description"
-        content="Frank Rodriguez Lee — Senior Delivery Manager & Technical Programme Manager. Two decades of experience in large-scale data and software delivery across Retail, Utilities, Finance, Automotive and eCommerce.">
+        content="Frank Rodriguez Lee — Senior Delivery Manager &amp; Technical Programme Manager. Two decades of experience in large-scale data and software delivery across Retail, Utilities, Finance, Automotive and eCommerce. Advisory on delivery, data and cloud.">
     <meta name="author" content="Frank Rodriguez Lee">
     <meta name="theme-color" content="#050912">
     <meta name="color-scheme" content="dark">
@@ -23,18 +23,19 @@
     <meta property="og:image" content="https://frank-rodriguez-lee.github.io/resume/photo-frank-rodriguez.png">
     <meta name="twitter:card" content="summary">
 
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=6.0">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=6.4">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Sora:wght@500;600;700&amp;display=swap"
         rel="stylesheet">
 
     <!-- Bump the ?v= query on deploy so browsers never mix an old cached script
          with new markup (that mismatch breaks the form and other interactions). -->
-    <link rel="stylesheet" href="./css/styles.css?v=6.0">
+    <link rel="stylesheet" href="./css/styles.css?v=6.4">
+    <link rel="stylesheet" href="./css/advisory.css?v=6.4">
 
     <!-- Progressive enhancement flag: reveal animations only run when JS is available. -->
     <script>
@@ -165,6 +166,12 @@
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
         </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+        </symbol>
     </svg>
 
     <a class="skip-link" href="#about" data-i18n="a11y.skip">Skip to content</a>
@@ -183,6 +190,7 @@
                 <a href="#about" data-nav="about" data-i18n="nav.about">About</a>
                 <a href="#experience" data-nav="experience" data-i18n="nav.experience">Career</a>
                 <a href="#education" data-nav="education" data-i18n="nav.education">Education</a>
+                <a href="#servicios" data-nav="servicios" data-i18n="nav.services">Advisory</a>
                 <a href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
             </nav>
 
@@ -210,6 +218,7 @@
                 <a href="#about" data-i18n="nav.about">About</a>
                 <a href="#experience" data-i18n="nav.experience">Career</a>
                 <a href="#education" data-i18n="nav.education">Education</a>
+                <a href="#servicios" data-i18n="nav.services">Advisory</a>
                 <a href="#contact" data-i18n="nav.contact">Contact</a>
             </nav>
             <div class="mobile-menu__footer">
@@ -685,6 +694,78 @@
             </div>
         </section>
 
+        <!-- ======================= ADVISORY ======================= -->
+        <section class="section services" id="servicios" aria-labelledby="services-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span><span
+                            data-i18n="services.eyebrow">Advisory</span></p>
+                    <h2 class="section-title" id="services-title" data-i18n="services.title">Advisory &amp; hands-on
+                        support</h2>
+                    <p class="section-sub" data-i18n="services.subtitle">I help teams and leaders deliver predictably,
+                        organise their data and control cloud cost — without slowing delivery down.</p>
+                </header>
+
+                <div class="service-grid">
+                    <article class="service-card card reveal">
+                        <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use
+                                    href="#i-layers"></use></svg></span>
+                        <h3 data-i18n="services.delivery_title">Delivery Management</h3>
+                        <p data-i18n="services.delivery_text">Diagnose flow, design the operating model and coach the
+                            people who run it.</p>
+                        <ul class="service-card__list" data-i18n-list="services.delivery_points">
+                            <li>Flow audit and bottleneck analysis</li>
+                            <li>Data-based forecasts and recovery plans</li>
+                            <li>Coaching for delivery managers and teams</li>
+                        </ul>
+                    </article>
+                    <article class="service-card card reveal" style="--d:1">
+                        <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use
+                                    href="#i-database"></use></svg></span>
+                        <h3 data-i18n="services.data_title">Data</h3>
+                        <p data-i18n="services.data_text">From strategy to a dashboard that actually decides: metrics,
+                            quality and governance.</p>
+                        <ul class="service-card__list" data-i18n-list="services.data_points">
+                            <li>Metric definitions and data contracts</li>
+                            <li>Data architecture and governance</li>
+                            <li>Executive dashboards and adoption</li>
+                        </ul>
+                    </article>
+                    <article class="service-card card reveal" style="--d:2">
+                        <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use
+                                    href="#i-cloud"></use></svg></span>
+                        <h3 data-i18n="services.cloud_title">Cloud</h3>
+                        <p data-i18n="services.cloud_text">Cost, architecture and cloud operations with a business case.
+                        </p>
+                        <ul class="service-card__list" data-i18n-list="services.cloud_points">
+                            <li>Architecture and FinOps review</li>
+                            <li>Tagging, budgets and guardrails</li>
+                            <li>Unit economics and optimisation</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="service-cta card reveal">
+                    <div class="service-cta__copy">
+                        <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span><span
+                                data-i18n="services.cta_eyebrow">First conversation</span></p>
+                        <h3 data-i18n="services.cta_title">Shall we talk about your case?</h3>
+                        <p data-i18n="services.cta_text">A 30-minute conversation to understand the context and see
+                            whether I can help.</p>
+                    </div>
+                    <div class="service-cta__actions">
+                        <a class="btn btn--primary" id="calendly-cta" data-calendly href="#contact">
+                            <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+                            <span data-i18n="services.book">Schedule a call</span>
+                        </a>
+                        <a class="btn btn--ghost" href="#contact" data-i18n="services.message">Send a message</a>
+                        <p class="service-cta__note" id="calendly-note" data-i18n="services.note">For now, sessions are
+                            booked by email — send a message and I'll propose times.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ======================= CONTACT ======================= -->
         <section class="section contact" id="contact" aria-labelledby="contact-title">
             <div class="orb orb--contact" aria-hidden="true"></div>
@@ -791,7 +872,9 @@
                 <a href="#about" data-i18n="nav.about">About</a>
                 <a href="#experience" data-i18n="nav.experience">Career</a>
                 <a href="#education" data-i18n="nav.education">Education</a>
+                <a href="#servicios" data-i18n="nav.services">Advisory</a>
                 <a href="#contact" data-i18n="nav.contact">Contact</a>
+                <a href="#top" data-i18n="footer.back_to_top">Back to top</a>
             </nav>
             <p class="footer__copy">
                 &copy; <span id="year">2026</span> Frank Rodriguez Lee. <span data-i18n="footer.rights">All rights
@@ -804,8 +887,9 @@
         <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
     </button>
 
-    <script src="./js/script.js?v=6.0" defer></script>
-    <script type="module" src="./js/scene.js?v=6.0"></script>
+    <script src="./js/config.js?v=6.4" defer></script>
+    <script src="./js/script.js?v=6.4" defer></script>
+    <script type="module" src="./js/scene.js?v=6.4"></script>
 </body>
 
 </html>

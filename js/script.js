@@ -20,12 +20,13 @@
         en: {
             meta: {
                 title: 'Frank Rodriguez Lee — Senior Delivery Manager | Portfolio',
-                description: 'Frank Rodriguez Lee — Senior Delivery Manager & Technical Programme Manager. Two decades of experience in large-scale data and software delivery across Retail, Utilities, Finance, Automotive and eCommerce.'
+                description: 'Frank Rodriguez Lee — Senior Delivery Manager & Technical Programme Manager. Two decades of experience in large-scale data and software delivery. Advisory on delivery, data and cloud.'
             },
             nav: {
                 about: 'About',
                 experience: 'Career',
                 education: 'Education',
+                services: 'Advisory',
                 contact: 'Contact',
                 download: 'Download Resume',
                 menu: 'Open menu',
@@ -170,6 +171,38 @@
                 line3: 'Microsoft Power BI Data Analyst & Azure Fundamentals',
                 line4: 'SAFe Practice Consultant, Release Train Engineer, Product Manager/Owner Trainer & Advanced Scrum Master'
             },
+            services: {
+                eyebrow: 'Advisory',
+                title: 'Advisory & hands-on support',
+                subtitle: 'I help teams and leaders deliver predictably, organise their data and control cloud cost — without slowing delivery down.',
+                delivery_title: 'Delivery Management',
+                delivery_text: 'Diagnose flow, design the operating model and coach the people who run it.',
+                delivery_points: [
+                    'Flow audit and bottleneck analysis',
+                    'Data-based forecasts and recovery plans',
+                    'Coaching for delivery managers and teams'
+                ],
+                data_title: 'Data',
+                data_text: 'From strategy to a dashboard that actually decides: metrics, quality and governance.',
+                data_points: [
+                    'Metric definitions and data contracts',
+                    'Data architecture and governance',
+                    'Executive dashboards and adoption'
+                ],
+                cloud_title: 'Cloud',
+                cloud_text: 'Cost, architecture and cloud operations with a business case.',
+                cloud_points: [
+                    'Architecture and FinOps review',
+                    'Tagging, budgets and guardrails',
+                    'Unit economics and optimisation'
+                ],
+                cta_eyebrow: 'First conversation',
+                cta_title: 'Shall we talk about your case?',
+                cta_text: 'A 30-minute conversation to understand the context and see whether I can help.',
+                book: 'Schedule a call',
+                message: 'Send a message',
+                note: "For now, sessions are booked by email — send a message and I'll propose times."
+            },
             contact: {
                 eyebrow: 'Contact',
                 title: 'Ready to start a project?',
@@ -204,12 +237,13 @@
         es: {
             meta: {
                 title: 'Frank Rodriguez Lee — Senior Delivery Manager | Portafolio',
-                description: 'Frank Rodriguez Lee — Senior Delivery Manager y Technical Programme Manager. Dos décadas de experiencia en soluciones de datos y software a gran escala en retail, utilities, finanzas, automoción y eCommerce.'
+                description: 'Frank Rodriguez Lee — Senior Delivery Manager y Technical Programme Manager. Dos décadas de experiencia en soluciones de datos y software a gran escala, y asesoría sobre delivery, datos y cloud.'
             },
             nav: {
                 about: 'Sobre mí',
                 experience: 'Trayectoria',
                 education: 'Educación',
+                services: 'Servicios',
                 contact: 'Contacto',
                 download: 'Descargar CV',
                 menu: 'Abrir menú',
@@ -354,6 +388,38 @@
                 line3: 'Microsoft Power BI Data Analyst y Azure Fundamentals',
                 line4: 'SAFe Practice Consultant, Release Train Engineer, Product Manager/Owner Trainer y Advanced Scrum Master'
             },
+            services: {
+                eyebrow: 'Asesoría',
+                title: 'Asesoría y acompañamiento',
+                subtitle: 'Ayudo a equipos y líderes a entregar con previsibilidad, ordenar sus datos y controlar el coste cloud sin frenar la entrega.',
+                delivery_title: 'Delivery Management',
+                delivery_text: 'Diagnostico el flujo, diseño el modelo operativo y acompaño a quienes lo ejecutan.',
+                delivery_points: [
+                    'Auditoría de flujo y cuellos de botella',
+                    'Pronósticos con datos y planes de recuperación',
+                    'Coaching para delivery managers y equipos'
+                ],
+                data_title: 'Datos',
+                data_text: 'De la estrategia a un tablero que decide: métricas, calidad y gobierno.',
+                data_points: [
+                    'Definición de métricas y contratos de datos',
+                    'Arquitectura y gobierno de datos',
+                    'Tableros ejecutivos y adopción'
+                ],
+                cloud_title: 'Cloud',
+                cloud_text: 'Coste, arquitectura y operación cloud con criterio de negocio.',
+                cloud_points: [
+                    'Revisión de arquitectura y FinOps',
+                    'Etiquetado, presupuestos y guardrails',
+                    'Unit economics y optimización'
+                ],
+                cta_eyebrow: 'Primera conversación',
+                cta_title: '¿Hablamos de tu caso?',
+                cta_text: 'Una conversación de 30 minutos para entender el contexto y ver si puedo ayudar.',
+                book: 'Agendar una llamada',
+                message: 'Escribir un mensaje',
+                note: 'De momento, coordinamos la cita por email: escríbeme y te propongo horarios.'
+            },
             contact: {
                 eyebrow: 'Contacto',
                 title: '¿Listo para comenzar un proyecto?',
@@ -492,8 +558,9 @@
     const toTop = $('#to-top');
     const timeline = $('#timeline');
     const timelineProgress = $('#timeline-progress');
+    const contactSection = $('#contact');
 
-    const sectionIds = ['about', 'experience', 'education', 'contact'];
+    const sectionIds = ['about', 'experience', 'education', 'servicios', 'contact'];
     const navLinks = $$('.nav-links a[data-nav]');
     const spySections = sectionIds
         .map((id) => document.getElementById(id))
@@ -538,7 +605,19 @@
 
         if (nav) nav.classList.toggle('is-stuck', y > 16);
         if (progressBar) progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
-        if (toTop) toTop.classList.toggle('is-visible', y > 640);
+
+        // The floating button sits over the bottom-right corner, where the
+        // contact form lives on small screens. Hide it as soon as the contact
+        // section is in view so it can never steal a click from the form.
+        const contactInView = contactSection
+            ? contactSection.getBoundingClientRect().top < window.innerHeight - 24
+            : false;
+        const showTop = y > 640 && !contactInView;
+        if (toTop) {
+            toTop.classList.toggle('is-visible', showTop);
+            toTop.tabIndex = showTop ? 0 : -1;
+            toTop.setAttribute('aria-hidden', String(!showTop));
+        }
 
         updateTimeline();
         checkCounters();
@@ -837,18 +916,100 @@
     }
 
     /* ----------------------------------------------------------------------
-       8. Footer year
+       8. Advisory CTA (Calendly when configured, contact form otherwise)
+       ---------------------------------------------------------------------- */
+    const calendlyTrigger = $('[data-calendly]');
+    let calendlyWidget = null;
+
+    function loadCalendlyWidget() {
+        if (window.Calendly) return Promise.resolve(window.Calendly);
+        if (calendlyWidget) return calendlyWidget;
+
+        // The popup stylesheet is best effort: the widget still works without it.
+        const stylesheet = document.createElement('link');
+        stylesheet.rel = 'stylesheet';
+        stylesheet.href = 'https://assets.calendly.com/assets/external/widget.css';
+        document.head.appendChild(stylesheet);
+
+        calendlyWidget = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://assets.calendly.com/assets/external/widget.js';
+            script.async = true;
+            script.onload = () => resolve(window.Calendly);
+            script.onerror = () => reject(new Error('Calendly widget failed to load'));
+            document.head.appendChild(script);
+        });
+
+        return calendlyWidget;
+    }
+
+    function openCalendly(url) {
+        loadCalendlyWidget()
+            .then((widget) => {
+                if (widget && typeof widget.initPopupWidget === 'function') {
+                    widget.initPopupWidget({ url });
+                } else {
+                    window.open(url, '_blank', 'noopener');
+                }
+            })
+            .catch(() => window.open(url, '_blank', 'noopener'));
+    }
+
+    function initAdvisory() {
+        if (!calendlyTrigger) return;
+
+        const config = window.FRL_CONFIG || {};
+        const url = typeof config.calendlyUrl === 'string' ? config.calendlyUrl.trim() : '';
+        const note = $('#calendly-note');
+
+        // No Calendly yet: prefill the contact form and let the anchor scroll there.
+        if (!url) {
+            calendlyTrigger.addEventListener('click', (event) => {
+                // Opening the contact section in a new tab should not mutate this one.
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+                const textarea = $('#mensaje');
+                if (textarea && !textarea.value.trim()) {
+                    const prefill = (config.bookingPrefill || {})[currentLang] || '';
+                    textarea.value = prefill;
+                    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+
+                window.setTimeout(() => {
+                    const name = $('#nombre');
+                    if (name) name.focus({ preventScroll: true });
+                }, reduceMotion ? 60 : 650);
+            });
+            return;
+        }
+
+        calendlyTrigger.setAttribute('href', url);
+        calendlyTrigger.setAttribute('target', '_blank');
+        calendlyTrigger.setAttribute('rel', 'noopener');
+        if (note) note.hidden = true;
+
+        calendlyTrigger.addEventListener('click', (event) => {
+            // Keep the native behaviour for "open in new tab" intents.
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            openCalendly(url);
+        });
+    }
+
+    /* ----------------------------------------------------------------------
+       9. Footer year
        ---------------------------------------------------------------------- */
     const year = $('#year');
     if (year) year.textContent = new Date().getFullYear();
 
     /* ----------------------------------------------------------------------
-       9. Boot
+       10. Boot
        ---------------------------------------------------------------------- */
     initMarquee();
     applyLanguage(initialLanguage());
     initTilt();
     initMagnetic();
     initHeroSpotlight();
+    initAdvisory();
     requestScrollUpdate();
 })();

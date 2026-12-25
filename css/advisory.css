@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Frank Rodriguez Lee — Advisory layer
+   Services section, booking card and small cross-breakpoint fixes.
+   Loaded after styles.css so it reuses the design tokens as-is.
+   ========================================================================== */
+
+/* ---------- 1. Advisory services ---------- */
+.services {
+    background:
+        radial-gradient(900px 480px at 12% 10%, rgba(99, 102, 241, 0.11), transparent 62%),
+        linear-gradient(180deg, transparent, rgba(8, 15, 30, 0.45));
+    border-top: 1px solid rgba(148, 163, 184, 0.07);
+}
+
+.services .container {
+    position: relative;
+    z-index: 1;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.55rem 1.45rem;
+    transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(129, 140, 248, 0.4);
+    box-shadow: 0 30px 60px -42px rgba(129, 140, 248, 0.55);
+}
+
+.service-card__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    color: #c7d2fe;
+    background: rgba(129, 140, 248, 0.12);
+    border: 1px solid rgba(129, 140, 248, 0.25);
+}
+
+.service-card__icon .icon {
+    width: 21px;
+    height: 21px;
+}
+
+.service-card h3 {
+    font-size: 1.06rem;
+}
+
+.service-card > p {
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+.service-card__list {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.service-card__list li {
+    position: relative;
+    padding-left: 1.35rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-soft);
+}
+
+.service-card__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.42em;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    box-shadow: inset 0 0 0 3px var(--bg);
+    background: linear-gradient(120deg, var(--accent-soft), var(--accent));
+}
+
+.service-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 1.1rem;
+    padding: clamp(1.4rem, 3vw, 2.1rem);
+    overflow: hidden;
+}
+
+.service-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(560px circle at 8% 0%, rgba(56, 189, 248, 0.16), transparent 60%);
+    pointer-events: none;
+}
+
+.service-cta > * {
+    position: relative;
+    z-index: 1;
+}
+
+.service-cta__copy h3 {
+    font-size: clamp(1.18rem, 2.4vw, 1.55rem);
+}
+
+.service-cta__copy > p {
+    margin-top: 0.45rem;
+    max-width: 52ch;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+.service-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    flex: none;
+    max-width: 360px;
+}
+
+.service-cta__note {
+    flex-basis: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--muted);
+    text-align: right;
+}
+
+.service-cta__note[hidden] {
+    display: none;
+}
+
+/* ---------- 2. Responsive ---------- */
+@media (max-width: 1080px) {
+    /* With five links plus the fixed-width résumé button the row needs room;
+       below this width the mobile menu keeps the navbar intact. */
+    .nav-links {
+        display: none;
+    }
+
+    .burger {
+        display: block;
+    }
+}
+
+@media (max-width: 900px) {
+    /* On phones and tablets the floating button sits over full-width cards.
+       The footer keeps a "back to top" link instead. */
+    .to-top {
+        display: none;
+    }
+
+    .service-cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .service-cta__actions {
+        justify-content: flex-start;
+    }
+
+    .service-cta__note {
+        text-align: left;
+    }
+}
+
+@media (max-width: 760px) {
+    .service-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .service-cta__actions {
+        width: 100%;
+    }
+
+    .service-cta__actions .btn {
+        flex: 1 1 100%;
+    }
+}
+
+/* ---------- 3. Motion, print and small corrections ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .service-card:hover {
+        transform: none;
+    }
+}
+
+/* Fade the contact form in place instead of shifting it under the pointer. */
+.js .form-card.reveal {
+    translate: 0 0;
+}
+
+@media print {
+    .services {
+        display: none !important;
+    }
+}
