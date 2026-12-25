@@ -134,7 +134,7 @@
     justify-content: flex-end;
     gap: 0.6rem;
     flex: none;
-    max-width: 360px;
+    max-width: 460px;
 }
 
 .service-cta__note {
@@ -163,13 +163,7 @@
     }
 }
 
-@media (max-width: 900px) {
-    /* On phones and tablets the floating button sits over full-width cards.
-       The footer keeps a "back to top" link instead. */
-    .to-top {
-        display: none;
-    }
-
+@media (max-width: 1024px) {
     .service-cta {
         flex-direction: column;
         align-items: flex-start;
@@ -181,6 +175,14 @@
 
     .service-cta__note {
         text-align: left;
+    }
+}
+
+@media (max-width: 900px) {
+    /* On phones and tablets the floating button sits over full-width cards.
+       The footer keeps a "back to top" link instead. */
+    .to-top {
+        display: none;
     }
 }
 

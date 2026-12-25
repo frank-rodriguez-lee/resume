@@ -23,7 +23,7 @@
     <meta property="og:image" content="https://frank-rodriguez-lee.github.io/resume/photo-frank-rodriguez.png">
     <meta name="twitter:card" content="summary">
 
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=6.4">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=6.5">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,8 +34,8 @@
 
     <!-- Bump the ?v= query on deploy so browsers never mix an old cached script
          with new markup (that mismatch breaks the form and other interactions). -->
-    <link rel="stylesheet" href="./css/styles.css?v=6.4">
-    <link rel="stylesheet" href="./css/advisory.css?v=6.4">
+    <link rel="stylesheet" href="./css/styles.css?v=6.5">
+    <link rel="stylesheet" href="./css/advisory.css?v=6.5">
 
     <!-- Progressive enhancement flag: reveal animations only run when JS is available. -->
     <script>
@@ -754,13 +754,14 @@
                             whether I can help.</p>
                     </div>
                     <div class="service-cta__actions">
-                        <a class="btn btn--primary" id="calendly-cta" data-calendly href="#contact">
+                        <a class="btn btn--primary" id="calendly-cta" data-calendly
+                            href="https://calendly.com/frank-rodriguez-lee" target="_blank" rel="noopener">
                             <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
                             <span data-i18n="services.book">Schedule a call</span>
                         </a>
                         <a class="btn btn--ghost" href="#contact" data-i18n="services.message">Send a message</a>
-                        <p class="service-cta__note" id="calendly-note" data-i18n="services.note">For now, sessions are
-                            booked by email — send a message and I'll propose times.</p>
+                        <p class="service-cta__note" id="calendly-note" data-i18n="services.note" hidden>For now, sessions
+                            are booked by email — send a message and I'll propose times.</p>
                     </div>
                 </div>
             </div>
@@ -887,9 +888,9 @@
         <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
     </button>
 
-    <script src="./js/config.js?v=6.4" defer></script>
-    <script src="./js/script.js?v=6.4" defer></script>
-    <script type="module" src="./js/scene.js?v=6.4"></script>
+    <script src="./js/config.js?v=6.5" defer></script>
+    <script src="./js/script.js?v=6.5" defer></script>
+    <script type="module" src="./js/scene.js?v=6.5"></script>
 </body>
 
 </html>

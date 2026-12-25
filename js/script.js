@@ -949,10 +949,13 @@
                 if (widget && typeof widget.initPopupWidget === 'function') {
                     widget.initPopupWidget({ url });
                 } else {
-                    window.open(url, '_blank', 'noopener');
+                    // The anchor already had preventDefault(); a same-tab
+                    // navigation is the reliable fallback when the widget is
+                    // missing or blocked by an extension.
+                    window.location.assign(url);
                 }
             })
-            .catch(() => window.open(url, '_blank', 'noopener'));
+            .catch(() => window.location.assign(url));
     }
 
     function initAdvisory() {
@@ -964,6 +967,11 @@
 
         // No Calendly yet: prefill the contact form and let the anchor scroll there.
         if (!url) {
+            calendlyTrigger.setAttribute('href', '#contact');
+            calendlyTrigger.removeAttribute('target');
+            calendlyTrigger.removeAttribute('rel');
+            if (note) note.hidden = false;
+
             calendlyTrigger.addEventListener('click', (event) => {
                 // Opening the contact section in a new tab should not mutate this one.
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

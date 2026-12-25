@@ -11,7 +11,7 @@ Live site: <https://frank-rodriguez-lee.github.io/resume/>
 - **Motion with restraint** — scroll reveals, animated counters, scroll-linked timeline progress, magnetic buttons and a marquee of core competencies.
 - **Accessible by design** — semantic landmarks, keyboard support, visible focus states, `prefers-reduced-motion` support (the 3D scene renders a single still frame instead of animating).
 - **Bilingual** — EN/ES switch with persisted preference, translated copy, and per-language résumé PDF.
-- **Advisory** — a services section with a booking CTA that already supports Calendly: paste the link into `js/config.js` and the popup, fallback and copy switch on automatically.
+- **Advisory** — a services section with a working Calendly booking CTA (popup, with a same-tab fallback if the widget is blocked). The booking link lives in `js/config.js`.
 - **Stable navbar** — the résumé button keeps a fixed width across English and Spanish so switching language never reflows the header.
 - **No build step** — plain HTML, CSS and JavaScript. Three.js is vendored locally, so the site has no runtime CDN dependency.
 
@@ -53,14 +53,14 @@ git push origin main
 
 The empty `.nojekyll` file disables Jekyll processing, so all paths are served as-is. All asset references are relative (`./css/...`, `./js/...`), which keeps the site working under the `/resume/` sub-path.
 
-CSS and JS are referenced with a `?v=` query (currently `6.4`). GitHub Pages caches assets for 10 minutes; bump the query string whenever you deploy markup or script changes so returning visitors never load an old `script.js` against new HTML.
+CSS and JS are referenced with a `?v=` query (currently `6.5`). GitHub Pages caches assets for 10 minutes; bump the query string whenever you deploy markup or script changes so returning visitors never load an old `script.js` against new HTML.
 
 ## Editing content
 
 - **Copy and translations:** `translations` in `js/script.js` (`en` and `es` objects). Elements are bound with `data-i18n`, `data-i18n-list`, `data-i18n-placeholder`, `data-i18n-aria` and `data-i18n-alt`.
 - **Résumé PDFs:** replace the two PDF files and, if needed, the `links.pdf` values in both language objects.
 - **Contact form:** posts to the existing Google Forms endpoint through a hidden iframe. On success it shows a persistent inline confirmation with a live-region announcement; failures (after 20s without confirmation) show an inline warning with a direct email fallback.
-- **Calendly:** set `calendlyUrl` in `js/config.js` (for example `https://calendly.com/frank-rodriguez/30min`). Empty means the advisory CTA opens the contact form with a prefilled message.
+- **Calendly:** configured in `js/config.js` with the public profile `https://calendly.com/frank-rodriguez-lee`. Replace it with a specific event URL (for example `.../30min`) to book that session directly; empty means the advisory CTA opens the contact form with a prefilled message.
 
 ## Notes
 

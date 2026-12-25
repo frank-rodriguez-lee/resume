@@ -7,17 +7,14 @@ window.FRL_CONFIG = {
     /**
      * Calendly scheduling link.
      *
-     * Leave it empty ('') while there is no booking page: the "Agendar una
-     * llamada" button then opens the contact form with a prefilled message.
-     *
-     * As soon as a real Calendly URL is available, paste it here, e.g.
-     *   calendlyUrl: 'https://calendly.com/frank-rodriguez/30min'
-     * The button will then open the Calendly popup (or a new tab if the
-     * widget cannot load) and the "coming soon" note disappears.
+     * Points to the public profile so visitors can choose an event type.
+     * Replace it with a specific event URL (e.g. .../30min) to send visitors
+     * straight to a particular session. Leave it empty ('') to fall back to
+     * the contact form with a prefilled message.
      */
-    calendlyUrl: '',
+    calendlyUrl: 'https://calendly.com/frank-rodriguez-lee',
 
-    /** Message used when the visitor clicks "Agendar" before Calendly exists. */
+    /** Message used when the visitor clicks "Agendar" without a Calendly URL. */
     bookingPrefill: {
         es: 'Hola Frank, me gustaría agendar una sesión de asesoría. Contexto: ',
         en: 'Hi Frank, I would like to book an advisory session. Context: '
